@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>הספרייה שלי</title>
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#b3402e"><meta name="apple-mobile-web-app-title" content="הספרייה שלי">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#1c1b22;--mut:#5d5b68;--line:#dddbe3;--soft:#f3f2f6;--desk:#d9d8de;--c:#b3402e}
@@ -59,12 +59,13 @@ button:disabled{opacity:.55;cursor:wait}
 #gate{min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#b3402e;color:#fff}
 #gate form{width:100%;max-width:340px;display:grid;gap:12px}#gate h1{margin:0}#gate label{display:grid;gap:6px}#gate input[type=text]{min-height:52px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:19px;background:#fff;color:#1c1b22;text-align:left}
 #gate .k{display:flex;align-items:center;gap:10px;min-height:44px}#gate .k input{width:22px;height:22px}#gate button{min-height:52px;border:0;border-radius:8px;background:#1c1b22;color:#fff;font:inherit;font-weight:700}#gate p{margin:0;min-height:1.5em}
+#inst{display:block;width:100%;min-height:52px;margin:28px 0 0;border:0;border-radius:8px;background:var(--c);color:#fff;font:inherit;font-weight:700}#inst[hidden]{display:none}
 #lock{display:block;margin:32px auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mut);font:inherit}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="gate"><form id="gf" novalidate><h1>הספרייה שלי</h1><label>סיסמה<input id="pw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="k"><input id="keep" type="checkbox" checked>לזכור במכשיר הזה</label><button id="go">כניסה</button><p id="ge" role="alert"></p></form></div>
 <div id="app" hidden><header><div class="in"><h1>הספרייה שלי</h1><input id="q" type="search" placeholder="חיפוש בכל הספרייה" aria-label="חיפוש בכל הספרייה"><div id="cls" role="group" aria-label="כיתה"></div></div></header>
-<main class="in"><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
+<main class="in"><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><button id="inst" type="button" hidden>התקנה כאפליקציה בטלפון</button><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
 <section id="v" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
 <div class="bar"><button id="x" type="button">חזרה</button><h2 id="vt"></h2><button id="zo" type="button" aria-label="הקטנה">−</button><button id="zi" type="button" aria-label="הגדלה">+</button></div>
 <div id="pg" tabindex="0" aria-label="תצוגת המסמך"></div>
@@ -73,10 +74,10 @@ button:disabled{opacity:.55;cursor:wait}
 <p id="msg" role="status" hidden></p>
 <script>
 {
-const C={'9':["כיתה ט'",'#b3402e'],'10':["כיתה י'",'#2f6f4f']};
+const C={'9':["כיתה ט'",'#b3402e'],'10':["כיתה י'",'#2f6f4f'],org:['לוחות וציונים','#6a4aa0'],me:['אישי','#8a5000']};
 const S={tanach:'תנ"ך',toshba:'תושב"ע',eng:'אנגלית'};
 const T={book:'חוברות ודפי עבודה',review:'דפי חזרה',test:'מבחנים וחידונים',lesson:'שיעורים ומצגות',game:'משחקים',key:'למורה'};
-let D=[];const load=rows=>rows.map(([c,s,k,t,u,f],i)=>{const a=f.split(' ');return{i,c:c.split(' '),s,k,t,u,f:a.filter(x=>!x.endsWith('.html')),p:a.find(x=>x.endsWith('.html'))||''}});
+let D=[];const load=rows=>rows.map(([c,s,k,t,u,f],i)=>{const a=f.split(' ');return{i,c:c.split(' '),s,k,t,u,f:a.filter(x=>/^[a-z0-9-]+\.(pdf|docx|xlsx)$/.test(x)),l:(a.find(x=>x.startsWith('link:'))||'').slice(5),p:a.find(x=>x.endsWith('.html'))||''}});
 
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),norm=x=>x.toLowerCase().replace(/["'״׳]/g,'');
 const NAME={pdf:'PDF',docx:'Word',xlsx:'Excel ל-Kahoot'},MIME={html:'text/html',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
@@ -99,13 +100,19 @@ function draw(){
  $('n').textContent=r.length?w.length?`${r.length} תוצאות`:'':'לא נמצא. נסו מילה אחרת.';$('n').hidden=!w.length;
  $('out').innerHTML=r.map(d=>{const u=[w.length&&d.s?`${d.c.map(c=>C[c][0]).join(' וגם ')} · ${S[d.s]} · ${T[d.k]}`:'',d.u].filter(Boolean).join(' · '),
   h=`<span><b>${esc(d.t)}</b>${u?`<small>${esc(u)}</small>`:''}</span><i>${d.f.map(f=>NAME[ext(f)].split(' ')[0]).join(' · ')}</i>`;
-  return'<li>'+`<button type="button" class="row" data-i="${d.i}">${h}</button>`+'</li>'}).join('');
+  return'<li>'+(d.l?`<a class="row" href="${esc(d.l)}" target="_blank" rel="noopener">${h}</a>`:`<button type="button" class="row" data-i="${d.i}">${h}</button>`)+'</li>'}).join('');
  try{localStorage.setItem('lib2',JSON.stringify(st))}catch(e){}
 }
 for(const [el,k] of [['cls','c'],['sub','s'],['kind','k']])$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.k;$('q').value='';draw();$(el).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
 $('q').oninput=draw;
 
 let tm=0;const say=(t,href,label)=>{const m=$('msg');m.textContent=t+' ';if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;m.append(a)}m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,href?15000:6000)};
+/* install as an app, and keep opened files for use without a connection */
+let ask=null;const alone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;$('inst').hidden=alone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}say(/iPhone|iPad/.test(navigator.userAgent)?'בספארי: לחצו על כפתור השיתוף, ואז "הוספה למסך הבית".':'בכרום: לחצו על שלוש הנקודות למעלה, ואז "הוספה למסך הבית" או "התקנת האפליקציה".')};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+
 /* locked storage: the password opens the main key, the main key opens the list and every file */
 const box=async(key,name)=>{const r=await fetch(name);if(!r.ok)throw{code:'file-'+r.status};const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
 const db=f=>new Promise((ok,no)=>{const q=indexedDB.open('library',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k','readwrite'),x=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(x&&x.result)};t.onerror=()=>no(t.error)}});
