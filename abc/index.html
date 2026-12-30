@@ -35,7 +35,7 @@ form{display:flex;gap:8px}input,select{min-height:56px;min-width:0;width:100%;bo
 #play{padding-top:20px;padding-bottom:150px}#play h2{margin:0 0 16px;font-size:21px}
 .show{display:grid;justify-items:center;gap:4px;margin:0 0 22px;text-align:center}.show .pic{font-size:74px;line-height:1.15}.show .big{font-size:clamp(34px,11vw,54px);font-weight:700;line-height:1.2}.show .big u{display:inline-block;min-width:.75em;text-decoration:none;border-bottom:5px solid currentColor;line-height:1;color:var(--g)}
 .say{min-height:48px;border-radius:24px;border:2px solid var(--line);background:#fff;padding:0 18px}
-.op{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op .b{min-height:74px;font-size:24px}.op.n3{grid-template-columns:repeat(3,1fr)}.op.long{grid-template-columns:1fr}.op.long .b{font-size:20px;min-height:62px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:12px}.op .b{min-height:74px;font-size:24px}.op.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.op.n3 .b{padding-inline:4px}.op.long{grid-template-columns:1fr}.op.long .b{font-size:20px;min-height:62px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px 34px;direction:ltr}.two .b{font-size:24px;min-height:60px;padding:4px}
 .sl{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center;margin-bottom:24px}.sl>*{min-width:46px;min-height:56px;display:grid;place-items:center;font-size:26px;font-weight:700}.sl.s>*{min-width:34px;min-height:50px;font-size:22px}
 .sl button{border:0;border-bottom:4px solid var(--ink);border-radius:10px 10px 0 0;background:#ece6d6;padding:0 8px}.sl button.ok{background:#dbf1e4;border-color:var(--g)}.sl button.no{background:#fbe3e6;border-color:var(--r)}
@@ -171,7 +171,7 @@ const bad=el=>{err++;beep(220);if(el){el.classList.remove('shake');void el.offse
 const lives=()=>G.team?1:2;
 const btn=(x,c='b',i='')=>`<button type="button" class="${c}" data-i="${i}" dir="auto">${esc(x)}</button>`;
 const T={
- pick(z){const o=mix(Q.opts),lg=o.some(x=>x.length>9);z.innerHTML=`<div class="op ${lg?'long':o.length===3?'n3':''}">${o.map((x,i)=>btn(x,'b',i)).join('')}</div>`;
+ pick(z){const o=mix(Q.opts),lg=o.some(x=>x.length>9);z.innerHTML=`<div class="op ${lg?'long':o.length===3?(o.some(x=>x.length>3)?'long':'n3'):''}">${o.map((x,i)=>btn(x,'b',i)).join('')}</div>`;
   z.onclick=e=>{const b=e.target.closest('.b');if(!b||done||b.disabled)return;if(o[b.dataset.i]===Q.a){b.classList.add('ok');return end(true)}
    b.classList.add('no');b.disabled=true;bad(b);if(err>=lives()){z.querySelectorAll('.b').forEach((x,i)=>o[i]===Q.a&&x.classList.add('ok'));end(false)}}},
  match(z){const l=mix(Q.pairs.map((_,i)=>i)),r=mix(l);z.innerHTML=`<div class="two">${l.map((a,i)=>btn(Q.pairs[a][0],'b','l'+a)+btn(Q.pairs[r[i]][1],'b','r'+r[i])).join('')}</div>`;let on=null,left=l.length;
