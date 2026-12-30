@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>משחק ספר במדבר</title><meta name="description" content="משחק תרגול לחוברת ספר במדבר"><meta name="robots" content="noindex"><meta name="theme-color" content="#1f2a44"><link rel="icon" href="../icon.png">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,900&display=swap">
 <link rel="stylesheet" href="../play/play.css?v=✗ – רק יהושע וכלב, והדור החדש"></head><body><div id="a"></div><div id="fb" role="status" hidden></div>
 <script>
-const GAME={key:'bamidbargame',he:1,title:'משחק ספר במדבר',sub:'מתרגלים את כל 28 דפי החוברת במשחק',share:'משחק ספר במדבר – מתרגלים את החוברת:',logo:['ב','מ','ד','ב','ר'],ink:'#17304f',col:['#1f5a8f','#80590f','#2c6b52','#96402c','#5f4a94'],word:'דף',unit:'דף מהחוברת',units:[["1. פסח שני", 0, 1], ["2. הענן, החצוצרות והמתאוננים", 1, 4], ["3. שבעים הזקנים, השליו ומרים", 4, 7], ["4. המרגלים", 7, 10], ["5. העונש, המעפילים, חלה וציצית", 10, 13], ["6. קרח ועדתו", 13, 16], ["7. פרה אדומה, מי מריבה ומות אהרן", 16, 19], ["8. נחש הנחושת, שירת הבאר ופנחס", 19, 22], ["9. המפקד, בנות צלפחד ומינוי יהושע", 22, 25], ["10. הקורבנות, שניים וחצי השבטים וסיכום", 25, 28]]};
+const GAME={id:'bam',he:1,title:'משחק ספר במדבר',sub:'מתרגלים את כל 28 דפי החוברת במשחק',share:'משחק ספר במדבר – מתרגלים את החוברת:',logo:['ב','מ','ד','ב','ר'],ink:'#17304f',col:['#1f5a8f','#80590f','#2c6b52','#96402c','#5f4a94'],word:'דף',unit:'דף מהחוברת',units:[["1. פסח שני", 0, 1], ["2. הענן, החצוצרות והמתאוננים", 1, 4], ["3. שבעים הזקנים, השליו ומרים", 4, 7], ["4. המרגלים", 7, 10], ["5. העונש, המעפילים, חלה וציצית", 10, 13], ["6. קרח ועדתו", 13, 16], ["7. פרה אדומה, מי מריבה ומות אהרן", 16, 19], ["8. נחש הנחושת, שירת הבאר ופנחס", 19, 22], ["9. המפקד, בנות צלפחד ומינוי יהושע", 22, 25], ["10. הקורבנות, שניים וחצי השבטים וסיכום", 25, 28]]};
 const pk=(q,a,opts,o={})=>({t:'pick',q,a,opts,fin:a,rev:q+' '+a,quiet:1,...o});
 const gap=(m,a,opts,q='איזו מילה חסרה?')=>pk(q,a,opts,{mid:m,rev:m.replace(/_+/,a)});
 const tf=(m,fix)=>pk('נכון או לא נכון?',fix?'לא נכון':'נכון',['נכון','לא נכון'],{mid:m,fin:fix||'המשפט נכון.',rev:fix?m+' – לא נכון. '+fix:m+' – נכון.',quiet:fix?0:1});
@@ -373,4 +373,4 @@ const PG=[{k:"פסח שני",t:"פסח שני – יש הזדמנות שנייה
   pk("מי אמר ״כי כל העדה כולם קדושים״?","קרח",["קרח", "פנחס", "אלעזר"]),
   gap("״הנני נתן לו את בריתי ________״ (פנחס)","שלום",["למה", "רפא", "שלום", "ענן"]),
   order("סדרו את המילים לפסוק",["הנני", "נתן", "לו", "את", "בריתי", "שלום"])]}];
-</script><script src="../play/play.js?v=✗ – רק יהושע וכלב, והדור החדש"></script></body></html>
+</script><script src="../play/me.js?v=4ea4bd62"></script><script src="../play/play.js?v=✗ – רק יהושע וכלב, והדור החדש"></script></body></html>

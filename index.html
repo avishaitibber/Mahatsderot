@@ -4,6 +4,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#b3402e" id="tc"><meta name="apple-mobile-web-app-title" content="הספרייה שלי">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="play/me.css?v=4ea4bd62">
 <style>
 :root{color-scheme:light;--bg:#fff;--page:#f3f4f9;--ink:#1f2130;--mut:#5b5e70;--line:#e0e1ea;--soft:#f3f4f9;--desk:#dcdde6;--sh:0 1px 2px rgba(30,32,60,.06),0 4px 14px rgba(30,32,60,.07);--c:#b3402e}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#20232d;--page:#14161d;--ink:#f0eff4;--mut:#b0b1c0;--line:#383c4a;--soft:#2a2e3a;--desk:#0c0d10;--sh:none}}
@@ -40,6 +41,12 @@ ul{list-style:none;margin:0;padding:14px 0 8px;display:grid;gap:10px}
 @media (prefers-color-scheme:dark){#kind [aria-pressed=false] svg,#rec svg,#sub svg,#sub em{filter:brightness(1.7)}}
 @media (hover:hover){.row:hover b{text-decoration:underline}}
 @media (min-width:720px){ul{grid-template-columns:1fr 1fr}}
+/* practice tracking */
+#top{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}#top>*{min-height:58px;display:flex;align-items:center;justify-content:center;text-align:center;border:0;border-radius:16px;background:var(--bg);box-shadow:var(--sh);color:inherit;text-decoration:none;font-weight:500;padding:6px 10px}
+#tr{--ser:#2a78d6;--surf:var(--bg);position:fixed;inset:0;z-index:4;overflow:auto;background:var(--page)}#tr .bar{position:sticky;top:0;z-index:2}#tr .in{padding-block:16px 40px}@media (prefers-color-scheme:dark){#tr{--ser:#3987e5}}
+#tr .cd{background:var(--bg);border-radius:18px;box-shadow:var(--sh);margin-bottom:10px;padding:0 16px}#tr .cd>button{width:100%;min-height:68px;border:0;background:none;display:flex;align-items:center;gap:12px;text-align:start;padding:8px 0}#tr .cd>button span{flex:1}#tr small{display:block;color:var(--mut);font-size:14px}#tr .cd>button strong{font-size:26px;text-align:center;line-height:1.1}#tr .dt{padding-bottom:14px}
+#tr .fl{display:flex;gap:8px;margin-bottom:14px}#tr .fl button{flex:1;min-height:46px;border:0;border-radius:14px;background:var(--bg);box-shadow:var(--sh)}#tr .fl [aria-pressed=true]{background:var(--c);color:#fff}
+#tr .dt select,#tr form input{width:100%;min-height:48px;border:1px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;margin:6px 0 10px}#tr .big{width:100%;min-height:52px;border:0;border-radius:16px;background:var(--c);color:#fff;font-weight:700;margin-bottom:10px}#tr .un{border:0;background:none;min-height:44px;text-decoration:underline;color:var(--mut);padding:0}#tr form button{min-height:48px;border:0;border-radius:12px;background:var(--bg);box-shadow:var(--sh);padding:0 20px}
 /* viewer */
 #v{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}
 .bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--c);color:#fff}
@@ -77,14 +84,15 @@ button:disabled{opacity:.55;cursor:wait}
 </style></head><body>
 <div id="gate"><form id="gf" novalidate><img src="icon-192.png" alt=""><h1>הספרייה שלי</h1><label>סיסמה<input id="pw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="k"><input id="keep" type="checkbox" checked>לזכור במכשיר הזה</label><button id="go">כניסה</button><p id="ge" role="alert"></p></form></div>
 <div id="app" hidden><header><div class="in"><h1>הספרייה שלי</h1><input id="q" type="search" placeholder="חיפוש בכל הספרייה" aria-label="חיפוש בכל הספרייה"><div id="cls" role="group" aria-label="כיתה"></div></div></header>
-<main class="in"><section id="rec" hidden><h2 class="s">נפתחו לאחרונה</h2><div></div></section><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><div id="man"><button id="del" type="button">מחיקת פריטים מהרשימה</button><button id="res" type="button" hidden></button></div><button id="inst" type="button" hidden>התקנה כאפליקציה בטלפון</button><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
+<main class="in"><div id="top"><button type="button" id="trk">מעקב תלמידים</button><a href="student/">מה התלמידים רואים</a></div><section id="rec" hidden><h2 class="s">נפתחו לאחרונה</h2><div></div></section><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><div id="man"><button id="del" type="button">מחיקת פריטים מהרשימה</button><button id="res" type="button" hidden></button></div><button id="inst" type="button" hidden>התקנה כאפליקציה בטלפון</button><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
+<section id="tr" role="dialog" aria-modal="true" aria-labelledby="trh" hidden><div class="bar"><button id="trx" type="button">חזרה</button><h2 id="trh">מעקב תלמידים</h2></div><div class="in" id="trb"></div></section>
 <section id="v" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
 <div class="bar"><button id="x" type="button">חזרה</button><h2 id="vt"></h2><button id="zo" type="button" aria-label="הקטנה">−</button><button id="zi" type="button" aria-label="הגדלה">+</button></div>
 <div id="pg" tabindex="0" aria-label="תצוגת המסמך"></div>
 <div id="share" hidden><p id="sm"></p><div><button type="button" class="go" id="s1">1. הורדת הקובץ</button><a class="go" id="s2" target="_blank" rel="noopener"></a><button type="button" id="sx">סגירה</button></div></div>
 <div id="act"></div></section>
 <p id="msg" role="status" hidden></p>
-<script>
+<script src="play/me.js?v=4ea4bd62"></script><script>
 {
 const C={'9':["כיתה ט'",'#b3402e'],'10':["כיתה י'",'#2f6f4f'],org:['לוחות וציונים','#6a4aa0'],me:['אישי','#8a5000']};
 const S={tanach:'תנ"ך',toshba:'תושב"ע',eng:'אנגלית'};
@@ -143,7 +151,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 const box=async(key,name)=>{const r=await fetch(name);if(!r.ok)throw{code:'file-'+r.status};const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
 const db=f=>new Promise((ok,no)=>{const q=indexedDB.open('library',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k','readwrite'),x=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(x&&x.result)};t.onerror=()=>no(t.error)}});
 let key=null,map={};
-async function enter(k){const o=JSON.parse(new TextDecoder().decode(await box(k,'d/list.bin')));key=k;map=o.files;D=load(o.rows);$('gate').hidden=true;$('app').hidden=false;draw()}
+async function enter(k){const o=JSON.parse(new TextDecoder().decode(await box(k,'d/list.bin')));key=k;map=o.files;D=load(o.rows);$('gate').hidden=true;$('app').hidden=false;draw();take()}
 $('gf').onsubmit=async e=>{
  e.preventDefault();const b=$('go'),p=$('pw').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!p)return void($('ge').textContent='צריך לכתוב את הסיסמה.');
  b.disabled=true;$('ge').textContent='פותח…';
@@ -219,8 +227,8 @@ const hide=()=>{if($('v').hidden)return;clean();$('v').hidden=true;$('pg').repla
 $('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.x)return openDoc(+b.dataset.i);
  const d=D[+b.dataset.x],off=mode==='del';mark(d.id,off);say(off?`"${d.t}" נמחק מהרשימה.`:`"${d.t}" חזר לספרייה.`);if(off){const u=document.createElement('button');u.type='button';u.textContent='ביטול';u.onclick=()=>{mark(d.id,false);$('msg').hidden=true};$('msg').append(u)}};
 $('x').onclick=()=>history.state&&history.state.doc?history.back():hide();
-addEventListener('popstate',hide);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('v').hidden)$('x').click()});
+addEventListener('popstate',()=>{hide();trHide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('v').hidden)$('x').click();else if(!$('tr').hidden)$('trx').click()}});
 
 const ready2=()=>{if(held)return true;ready();say('הקובץ עוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב בעוד רגע.');return false};
 function save(){if(!ready2())return false;const a=document.createElement('a'),u=URL.createObjectURL(held);a.href=u;a.download=held.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('הקובץ יורד: '+held.name);return true}
@@ -233,6 +241,22 @@ async function send(wa){
 }
 $('s1').onclick=save;$('sx').onclick=()=>$('share').hidden=true;
 $('act').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='dl'?save():send(b.id==='wa')};
+/* practice tracking: students of this device, and results that students sent as a link. Kept only on this device. */
+let TT={s:{}},trC='',trO='',trG='',trD='';try{const x=JSON.parse(localStorage.getItem('mahat-teacher'));if(x&&x.s)TT=x}catch(e){}
+const add=t=>{const u=ME.unpack(t);if(!u)return null;const o=TT.s[u.id]||{h:[]};TT.s[u.id]={n:u.n,c:u.c,h:ME.merge(o.h,u.h)};try{localStorage.setItem('mahat-teacher',JSON.stringify(TT))}catch(e){return null}trO=u.id;return u};
+function take(){if(!location.hash.startsWith('#r='))return;const u=add(location.hash);history.replaceState(null,'',location.pathname);if($('tr').hidden)trShow();else trDraw();say(u?`הציונים של ${u.n} נוספו למעקב.`:'הקישור לא שלם, והציונים לא נוספו. בקשו מהתלמיד לשלוח שוב.')}
+addEventListener('hashchange',()=>{if(key)take()});
+const trShow=()=>{ME.load();trD='';$('tr').hidden=false;document.body.style.overflow='hidden';if(!(history.state&&history.state.doc))history.pushState({doc:1},'');trDraw();$('trx').focus()};
+const trHide=()=>{if($('tr').hidden)return;$('tr').hidden=true;document.body.style.overflow='';$('trk').focus({preventScroll:true})};
+$('trk').onclick=()=>{trO='';trShow()};$('trx').onclick=()=>history.state&&history.state.doc?history.back():trHide();
+function trDraw(){const m={};for(const i in TT.s)m[i]={...TT.s[i],i,sent:1};for(const u of ME.d.u)if(u.h.length)m[u.id]={i:u.id,n:u.n,c:u.c,h:ME.merge(m[u.id]?.h||[],u.h),here:1,sent:m[u.id]?.sent};
+ const all=Object.values(m).sort((a,b)=>a.n.localeCompare(b.n,'he')),r=all.filter(u=>!trC||u.c===trC),E=ME.esc;
+ $('trb').innerHTML=`${all.length?`<div class="fl" role="group" aria-label="כיתה">${[['','כולם'],['9',"כיתה ט'"],['10',"כיתה י'"]].map(([k,t])=>`<button type="button" data-c="${k}" aria-pressed="${k===trC}">${t}</button>`).join('')}</div>`:'<p>עוד אין כאן ציונים. שולחים לתלמידים את הקישור, הם מתרגלים ולוחצים "שליחת הציונים למורה". לחיצה על הקישור שיגיע מהם מוסיפה אותם לכאן.</p>'}
+ ${all.length&&!r.length?'<p>אין תלמידים בכיתה הזאת.</p>':''}${r.map(u=>{const o=trO===u.i,g=[...new Set(u.h.map(x=>x[0]))],h=o&&trG&&g.includes(trG)?u.h.filter(x=>x[0]===trG):u.h,t=ME.trend(u.h),l=u.h[u.h.length-1];return`<div class="cd"><button type="button" data-o="${u.i}" aria-expanded="${o}"><span><b>${E(u.n)}</b><small>${[u.c?(u.c==='9'?"ט'":"י'"):'',u.h.length+' תרגולים',l?'אחרון: '+ME.day(l[4]):'',t>0?'עלייה של '+t:t<0?'ירידה של '+-t:''].filter(Boolean).join(' · ')}</small></span><strong>${ME.avg(u.h.slice(-10))}<small>ממוצע</small></strong></button>${o?`<div class="dt">${g.length>1?`<select aria-label="איזה משחק להציג"><option value="">כל המשחקים</option>${g.map(k=>`<option value="${k}"${k===trG?' selected':''}>${E(ME.G[k].t)}</option>`).join('')}</select>`:''}<div id="trc"></div>${ME.table(h)}${u.sent?`<button type="button" class="un" data-d="${u.i}">${trD===u.i?'ללחוץ שוב כדי להסיר':'הסרה מהמעקב'}</button>`:'<small>תרגל במכשיר הזה</small>'}</div>`:''}</div>`}).join('')}
+ <br><button type="button" class="big" id="trs">שליחת הקישור לתלמידים</button><details><summary>הקישור מהתלמיד לא נפתח כאן? להדביק אותו</summary><form><input aria-label="הקישור מהתלמיד" dir="ltr" autocomplete="off"><button>הוספה</button></form></details><p><small>הממוצע הוא של 10 התרגולים האחרונים. הנתונים נשמרים רק במכשיר הזה.</small></p>`;
+ const u=m[trO];if(u&&$('trc')){const g=u.h.some(x=>x[0]===trG)?trG:'';ME.chart($('trc'),g?u.h.filter(x=>x[0]===g):u.h);const q=$('trb').querySelector('.dt select');if(q)q.onchange=()=>{trG=q.value;trDraw();$('trb').querySelector('.dt select').focus()}}
+ $('trb').querySelector('form').onsubmit=e=>{e.preventDefault();const v=add(e.target.firstChild.value);say(v?`הציונים של ${v.n} נוספו למעקב.`:'זה לא קישור תוצאות שלם. מעתיקים את כל ההודעה מהתלמיד.');if(v)trDraw()}}
+$('trb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='trs')return ME.share('המשחקים לתרגול: נכנסים, פותחים משתמש ומתחילים.',new URL('student/',location.href.split('#')[0]).href);if('c'in b.dataset){trC=b.dataset.c;trDraw()}else if(b.dataset.o){trO=trO===b.dataset.o?'':b.dataset.o;trG=trD='';trDraw();$('trb').querySelector('[aria-expanded=true]')?.scrollIntoView({block:'nearest'})}else if(b.dataset.d){if(trD!==b.dataset.d){trD=b.dataset.d;return trDraw()}delete TT.s[trD];trD=trO='';try{localStorage.setItem('mahat-teacher',JSON.stringify(TT))}catch(x){}trDraw()}};
 if(history.state&&history.state.doc)history.replaceState(null,'');
 db(s=>s.get('main')).then(k=>k&&enter(k)).catch(()=>{});
 }

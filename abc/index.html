@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>משחק ABC</title><meta name="description" content="משחק תרגול לחוברת מתחילים מ-ABC"><meta name="robots" content="noindex"><meta name="theme-color" content="#1f2a44"><link rel="icon" href="../icon.png">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="../play/play.css?v=aa9ba133"></head><body><div id="a"></div><div id="fb" role="status" hidden></div>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,900&display=swap">
+<link rel="stylesheet" href="../play/play.css?v=4ea4bd62"></head><body><div id="a"></div><div id="fb" role="status" hidden></div>
 <script>
-const GAME={key:'abcgame',title:'משחק ABC',sub:'מתרגלים את החוברת "מתחילים מ-ABC" במשחק',share:'משחק ABC באנגלית – מתרגלים את החוברת:',logo:['A','B','C'],ink:'#1f2a44',col:['#2d8a57','#2b65b0','#bb5217','#6b46b5'],word:'דף',unit:'דף מהחוברת'};
+const GAME={id:'abc',title:'משחק ABC',sub:'מתרגלים את החוברת "מתחילים מ-ABC" במשחק',share:'משחק ABC באנגלית – מתרגלים את החוברת:',logo:['A','B','C'],ink:'#1f2a44',col:['#2d8a57','#2b65b0','#bb5217','#6b46b5'],word:'דף',unit:'דף מהחוברת'};
 /* ---------- the booklet ---------- */
 const W={ant:'🐜 נמלה',bag:'👜 תיק',cat:'🐱 חתול',dog:'🐶 כלב',egg:'🥚 ביצה',fox:'🦊 שועל',girl:'👧 ילדה',hat:'🎩 כובע',in:'📥 בתוך',jam:'🍯 ריבה',king:'👑 מלך',leg:'🦵 רגל',mom:'👩 אמא',net:'🥅 רשת',on:'🔛 על',pen:'🖊️ עט',queen:'👸 מלכה',red:'🔴 אדום',sun:'☀️ שמש',ten:'🔟 עשר',up:'⬆️ למעלה',van:'🚐 טנדר',web:'🕸️ רשת עכביש',box:'📦 קופסה',yes:'✅ כן',zoo:'🦁 גן חיות',six:'6️⃣ שש',bus:'🚌 אוטובוס',map:'🗺️ מפה',bed:'🛏️ מיטה',pig:'🐷 חזיר',cup:'☕ כוס',nut:'🥜 אגוז',big:'🐘 גדול',hot:'🔥 חם',bug:'🐛 חרק',pin:'📌 סיכה',shop:'🏬 חנות',chair:'🪑 כיסא',three:'3️⃣ שלוש',fish:'🐟 דג',cheese:'🧀 גבינה','thank you':'🙏 תודה'};
 const sp=s=>s.split(' ');const pic=w=>W[w].split(' ')[0],he=w=>W[w].slice(W[w].indexOf(' ')+1),AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -52,4 +52,4 @@ const PG=[
 {k:'🏆',t:'I know my ABC!',w:[['🔤','letter','אות'],['🅰️','vowel','תנועה (a e i o u)'],['💬','word','מילה'],['✏️','spell','לאיית']],tip:'חזרה על כל החוברת. אתם כבר יודעים לקרוא מילים באנגלית!',
  q:()=>[...seq('A_CD_FG_IJ_LM NO_QR_TU_W_YZ'),...sound({B:'ב',D:'ד',F:'פ',J:'ג׳',K:'ק',M:'מ',N:'נ',P:'פּ',S:'ס',V:'ו',Y:'י',Z:'ז'}),...miss('cat:1,pen:1,pig:1,box:1,cup:1,leg:1','aeiou','איזו תנועה חסרה?',5),...tr('dog hat sun egg bus map cup bed'),...rd('sefer=ספר,yeled=ילד,mayim=מים,shalom=שלום'),...build('cat dog cup')]}
 ];
-</script><script src="../play/play.js?v=aa9ba133"></script></body></html>
+</script><script src="../play/me.js?v=4ea4bd62"></script><script src="../play/play.js?v=4ea4bd62"></script></body></html>

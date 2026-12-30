@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>משחק שתי התורות</title><meta name="description" content="משחק תרגול בתורה שבעל פה"><meta name="robots" content="noindex"><meta name="theme-color" content="#1f2a44"><link rel="icon" href="../icon.png">
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,900&display=swap">
 <link rel="stylesheet" href="../play/play.css?v=✗ – רק יהושע וכלב, והדור החדש"></head><body><div id="a"></div><div id="fb" role="status" hidden></div>
 <script>
-const GAME={key:'toshbagame',he:1,title:'משחק שתי התורות',sub:'תורה שבכתב, תורה שבעל פה ושישה סדרי משנה',share:'משחק בתושב"ע – מתרגלים למבחן:',logo:['ז','מ','ן','נ','ק','ט'],ink:'#123f42',col:['#0f6b6b','#8a4b12','#5f4a94','#2c6b3f'],word:'חלק',unit:'חלק'};
+const GAME={id:'tos',he:1,title:'משחק שתי התורות',sub:'תורה שבכתב, תורה שבעל פה ושישה סדרי משנה',share:'משחק בתושב"ע – מתרגלים למבחן:',logo:['ז','מ','ן','נ','ק','ט'],ink:'#123f42',col:['#0f6b6b','#8a4b12','#5f4a94','#2c6b3f'],word:'חלק',unit:'חלק'};
 const pk=(q,a,opts,o={})=>({t:'pick',q,a,opts,fin:a,rev:q+' '+a,quiet:1,...o});
 const gap=(m,a,opts,q='איזו מילה חסרה?')=>pk(q,a,opts,{mid:m,rev:m.replace(/_+/,a)});
 const tf=(m,fix)=>pk('נכון או לא נכון?',fix?'לא נכון':'נכון',['נכון','לא נכון'],{mid:m,fin:fix||'המשפט נכון.',rev:fix?m+' – לא נכון. '+fix:m+' – נכון.',quiet:fix?0:1});
@@ -33,4 +33,4 @@ const PG=[
  life:'תנו לכל סדר דוגמה משלכם מהחיים.',
  q:()=>[sed('איך מברכים על תפוח?','זרעים'),sed('מה אסור לעשות בשבת?','מועד'),sed('מה כותבים בכתובה?','נשים'),sed('מי משלם כשהשור של השכן שבר גדר?','נזיקין'),sed('איך הקריבו קורבנות במקדש?','קודשים'),sed('מברכים ״המוציא לחם מן הארץ״ לפני שאוכלים.','זרעים'),sed('בונים סוכה לחג הסוכות.','מועד'),sed('חבר שבר לי את הטלפון – מי משלם?','נזיקין'),sed('חתן נותן טבעת לכלה בחתונה.','נשים'),sed('חקלאי מפריש מעשר מהפירות שגדלו בשדה.','זרעים'),sed('מטבילים כלים חדשים לפני שמשתמשים בהם.','טהרות'),sed('צמים ומתפללים ביום כיפור.','מועד'),sed('שכן השאיר בור פתוח ומישהו נפל לתוכו.','נזיקין'),sed('הכוהן מקריב קורבן בבית המקדש.','קודשים'),sed('כותבים כתובה לכלה.','נשים'),sed('תוקעים בשופר בראש השנה.','מועד'),sed('בית דין שומע עדים ופוסק מי צודק.','נזיקין')]}
 ];
-</script><script src="../play/play.js?v=✗ – רק יהושע וכלב, והדור החדש"></script></body></html>
+</script><script src="../play/me.js?v=4ea4bd62"></script><script src="../play/play.js?v=✗ – רק יהושע וכלב, והדור החדש"></script></body></html>
