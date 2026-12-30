@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הספרייה שלי</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#b3402e"><meta name="apple-mobile-web-app-title" content="הספרייה שלי">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1c1b22;--mut:#5d5b68;--line:#dddbe3;--soft:#f3f2f6;--desk:#d9d8de;--c:#b3402e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#15171c;--ink:#f0eff4;--mut:#aaa8b6;--line:#353842;--soft:#22252d;--desk:#0c0d10}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15171c;--ink:#f0eff4;--mut:#aaa8b6;--line:#353842;--soft:#22252d;--desk:#0c0d10}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #2563d9;outline-offset:2px}
+.in{max-width:860px;margin:auto;padding-inline:16px}
+header{background:var(--c);color:#fff;padding-top:18px}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0 0 12px}
+#q{width:100%;min-height:46px;border:0;border-radius:8px;padding:0 14px;background:#fff;color:#1c1b22}
+#cls{display:flex;gap:4px;margin-top:16px}
+#cls button{flex:1;border:0;border-radius:8px 8px 0 0;min-height:50px;padding:6px 4px;background:rgba(0,0,0,.24);color:#fff;font-weight:500;line-height:1.15}
+#cls [aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:700}
+#sub{display:flex;border-bottom:1px solid var(--line);margin-top:6px}
+#sub button{flex:1;min-height:50px;border:0;background:none;border-bottom:4px solid transparent;font-size:18px;color:var(--mut)}
+#sub [aria-pressed=true]{border-color:var(--c);color:var(--ink);font-weight:700}
+#kind{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px 6px}
+#kind button{border:1px solid var(--line);background:var(--soft);border-radius:8px;min-height:44px;padding:0 13px}
+#kind [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+#n{color:var(--mut);margin:14px 0 4px}
+ul{list-style:none;margin:0;padding:0 0 40px}
+.row{display:flex;gap:10px;align-items:center;width:100%;min-height:62px;padding:9px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:start;color:inherit;text-decoration:none}
+.row span{flex:1}.row b{display:block;font-weight:500;font-size:17px}.row small{font-size:14px;color:var(--mut)}
+.row i{font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+.row:hover b{text-decoration:underline}
+/* viewer */
+#v{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;background:var(--bg);display:flex;flex-direction:column}
+.bar{display:flex;gap:8px;align-items:center;padding:8px 10px;background:var(--c);color:#fff}
+.bar button{border:0;background:rgba(0,0,0,.24);color:#fff;border-radius:8px;min-height:44px;min-width:44px;padding:0 12px}
+.bar h2{flex:1;font-size:16px;line-height:1.2;margin:0;font-weight:500}
+#pg{flex:1;overflow:auto;background:var(--desk);padding:10px;-webkit-overflow-scrolling:touch}
+#pg .p{background:#fff;margin:0 auto 10px;max-width:none}
+#pg canvas{display:block;width:100%;height:100%}
+#pg>p{max-width:520px;margin:30px auto;text-align:center}
+#emb,#pg iframe{display:block;width:100%;height:100%;min-height:300px;border:0}
+#pg .retry{display:block;margin:14px auto;min-height:48px;padding:0 22px;border:0;border-radius:8px;background:var(--c);color:#fff}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}#tabs button{min-height:44px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}#tabs [aria-pressed=true]{background:var(--c);color:#fff}
+#tbl{overflow:auto;max-height:calc(100% - 60px);background:var(--bg)}#tbl table{border-collapse:collapse;font-size:15px}#tbl th,#tbl td{border:1px solid var(--line);padding:7px 10px;text-align:start;white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis}#tbl tr:first-child>*{position:sticky;top:0;background:var(--soft);font-weight:700}
+#act{display:flex;flex-wrap:wrap;gap:8px;padding:10px;border-top:1px solid var(--line)}
+#act>*{flex:1 1 0;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--soft);padding:0 8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;color:inherit;text-decoration:none}
+#act #dl{background:var(--c);border-color:var(--c);color:#fff;font-weight:500}
+#act select{flex-basis:100%}#act a{flex-basis:30%}
+#share{padding:14px;border-top:1px solid var(--line)}#share p{margin:0 0 10px}#share div{display:flex;flex-wrap:wrap;gap:8px}#share a,#share button{flex:1 1 40%;min-height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:inherit;text-decoration:none;padding:0 8px}#share .go{background:#1b7f4b;border-color:#1b7f4b;color:#fff}
+#mail{padding:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+#mail label{display:grid;gap:3px;font-size:14px;color:var(--mut)}
+#mail input{min-height:46px;border:1px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+#mail div{display:flex;gap:8px}#mail button{flex:1;min-height:48px;border-radius:8px;border:1px solid var(--line);background:var(--soft)}
+#mail [type=submit]{background:var(--c);color:#fff;border-color:var(--c)}
+#msg{position:fixed;z-index:9;inset-inline:16px;top:70px;max-width:520px;margin:auto;background:var(--ink);color:var(--bg);padding:14px 16px;border-radius:8px}#msg a{color:inherit;font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box;background:#b3402e;color:#fff}
+#gate form{width:100%;max-width:340px;display:grid;gap:12px}#gate h1{margin:0}#gate label{display:grid;gap:6px}#gate input[type=text]{min-height:52px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:19px;background:#fff;color:#1c1b22;text-align:left}
+#gate .k{display:flex;align-items:center;gap:10px;min-height:44px}#gate .k input{width:22px;height:22px}#gate button{min-height:52px;border:0;border-radius:8px;background:#1c1b22;color:#fff;font:inherit;font-weight:700}#gate p{margin:0;min-height:1.5em}
+#lock{display:block;margin:32px auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mut);font:inherit}
+[hidden]{display:none!important}
+</style></head><body>
+<div id="gate"><form id="gf" novalidate><h1>הספרייה שלי</h1><label>סיסמה<input id="pw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="k"><input id="keep" type="checkbox" checked>לזכור במכשיר הזה</label><button id="go">כניסה</button><p id="ge" role="alert"></p></form></div>
+<div id="app" hidden><header><div class="in"><h1>הספרייה שלי</h1><input id="q" type="search" placeholder="חיפוש בכל הספרייה" aria-label="חיפוש בכל הספרייה"><div id="cls" role="group" aria-label="כיתה"></div></div></header>
+<main class="in"><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
+<section id="v" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
+<div class="bar"><button id="x" type="button">חזרה</button><h2 id="vt"></h2><button id="zo" type="button" aria-label="הקטנה">−</button><button id="zi" type="button" aria-label="הגדלה">+</button></div>
+<div id="pg" tabindex="0" aria-label="תצוגת המסמך"></div>
+<div id="share" hidden><p id="sm"></p><div><button type="button" class="go" id="s1">1. הורדת הקובץ</button><a class="go" id="s2" target="_blank" rel="noopener"></a><button type="button" id="sx">סגירה</button></div></div>
+<div id="act"></div></section>
+<p id="msg" role="status" hidden></p>
+<script>
+{
+const C={'9':["כיתה ט'",'#b3402e'],'10':["כיתה י'",'#2f6f4f']};
+const S={tanach:'תנ"ך',toshba:'תושב"ע',eng:'אנגלית'};
+const T={book:'חוברות ודפי עבודה',review:'דפי חזרה',test:'מבחנים וחידונים',lesson:'שיעורים ומצגות',game:'משחקים',key:'למורה'};
+let D=[];const load=rows=>rows.map(([c,s,k,t,u,f],i)=>{const a=f.split(' ');return{i,c:c.split(' '),s,k,t,u,f:a.filter(x=>!x.endsWith('.html')),p:a.find(x=>x.endsWith('.html'))||''}});
+
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),norm=x=>x.toLowerCase().replace(/["'״׳]/g,'');
+const NAME={pdf:'PDF',docx:'Word',xlsx:'Excel ל-Kahoot'},MIME={html:'text/html',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
+const ext=f=>f.split('.').pop();
+const st={c:'9',s:'tanach',k:'book'};
+try{const o=JSON.parse(localStorage.getItem('lib2')||'{}');if(C[o.c])st.c=o.c;if(S[o.s])st.s=o.s;if(T[o.k])st.k=o.k}catch(e){}
+const btns=(el,o,cur)=>{$(el).innerHTML=Object.entries(o).map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('')};
+function draw(){
+ const w=norm($('q').value).split(/\s+/).filter(Boolean),cl=st.c==='9'||st.c==='10';
+ document.documentElement.style.setProperty('--c',C[st.c][1]);
+ btns('cls',Object.fromEntries(Object.entries(C).map(([k,v])=>[k,v[0]])),w.length?'':st.c);
+ $('sub').hidden=$('kind').hidden=!cl||w.length>0;
+ let r;
+ if(w.length)r=D.filter(d=>w.every(x=>norm([d.t,d.u,S[d.s]||'',T[d.k]||'',...d.c.map(c=>C[c][0])].join(' ')).includes(x)));
+ else if(!cl)r=D.filter(d=>d.c.includes(st.c));
+ else{
+  btns('sub',S,st.s);const q=D.filter(d=>d.c.includes(st.c)&&d.s===st.s),ks=Object.keys(T).filter(k=>q.some(d=>d.k===k));
+  const k=ks.includes(st.k)?st.k:ks[0];btns('kind',Object.fromEntries(ks.map(x=>[x,T[x]])),k);r=q.filter(d=>d.k===k);
+ }
+ $('n').textContent=r.length?w.length?`${r.length} תוצאות`:'':'לא נמצא. נסו מילה אחרת.';$('n').hidden=!w.length;
+ $('out').innerHTML=r.map(d=>{const u=[w.length&&d.s?`${d.c.map(c=>C[c][0]).join(' וגם ')} · ${S[d.s]} · ${T[d.k]}`:'',d.u].filter(Boolean).join(' · '),
+  h=`<span><b>${esc(d.t)}</b>${u?`<small>${esc(u)}</small>`:''}</span><i>${d.f.map(f=>NAME[ext(f)].split(' ')[0]).join(' · ')}</i>`;
+  return'<li>'+`<button type="button" class="row" data-i="${d.i}">${h}</button>`+'</li>'}).join('');
+ try{localStorage.setItem('lib2',JSON.stringify(st))}catch(e){}
+}
+for(const [el,k] of [['cls','c'],['sub','s'],['kind','k']])$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.k;$('q').value='';draw();$(el).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+$('q').oninput=draw;
+
+let tm=0;const say=(t,href,label)=>{const m=$('msg');m.textContent=t+' ';if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;m.append(a)}m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,href?15000:6000)};
+/* locked storage: the password opens the main key, the main key opens the list and every file */
+const box=async(key,name)=>{const r=await fetch(name);if(!r.ok)throw{code:'file-'+r.status};const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},key,b.subarray(12))};
+const db=f=>new Promise((ok,no)=>{const q=indexedDB.open('library',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k','readwrite'),x=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(x&&x.result)};t.onerror=()=>no(t.error)}});
+let key=null,map={};
+async function enter(k){const o=JSON.parse(new TextDecoder().decode(await box(k,'d/list.bin')));key=k;map=o.files;D=load(o.rows);$('gate').hidden=true;$('app').hidden=false;draw()}
+$('gf').onsubmit=async e=>{
+ e.preventDefault();const b=$('go'),p=$('pw').value.toLowerCase().replace(/[^a-z0-9]/g,'');if(!p)return void($('ge').textContent='צריך לכתוב את הסיסמה.');
+ b.disabled=true;$('ge').textContent='פותח…';
+ try{
+  if(!(window.crypto&&crypto.subtle))throw{code:'old-browser'};
+  const r=await fetch('d/key.json');if(!r.ok)throw{code:'file-'+r.status};const j=await r.json(),u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+  const w=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:u(j.salt),iterations:j.rounds},m,{name:'AES-GCM',length:256},false,['decrypt']);
+  let raw;try{raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:u(j.iv)},w,u(j.key))}catch(x){throw{code:'wrong'}}
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);await enter(k);
+  if($('keep').checked)db(s=>s.put(k,'main')).catch(()=>{});
+  $('pw').value=$('ge').textContent='';
+ }catch(x){$('ge').textContent=x?.code==='wrong'?'הסיסמה לא נכונה.':'הכניסה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.'+why(x)}
+ finally{b.disabled=false}
+};
+$('lock').onclick=()=>db(s=>s.delete('main')).catch(()=>{}).then(()=>location.reload());
+
+/* viewer */
+let cur=null,pdf=null,zoom=1,run=0,back=null;const blobs={};
+const late=(p,ms,code)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j({code}),ms))]);
+const pull=async f=>new Blob([await box(key,'d/'+map[f])],{type:MIME[ext(f)]||'text/html'});
+const get=f=>blobs[f]||(blobs[f]=late(pull(f).catch(()=>pull(f)),60000,'file-slow').catch(e=>{delete blobs[f];throw e}));
+const note=(t,again)=>{const p=document.createElement('p');p.textContent=t;$('pg').replaceChildren(p);if(again){const b=document.createElement('button');b.type='button';b.className='retry';b.textContent='לנסות שוב';b.onclick=again;p.append(b)}};
+const why=e=>` (קוד: ${String(e?.code||e?.name||'unknown').slice(0,40)})`;
+const script=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=()=>{e.remove();no({code:'viewer-load'})};document.head.append(e)});
+// both parts run in the page itself: some phones block background workers
+let lib=null;const reader=()=>lib||(lib=script('lib/pdf.min.js').then(()=>script('lib/pdf.worker.min.js')).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';return pdfjsLib}).catch(e=>{lib=null;throw e}));
+const file=()=>$('fmt')?.value||cur.f[0];
+const fname=f=>`${cur.t}${cur.u?' - '+cur.u:''}`.replace(/[\\/:*?"<>|׳״']/g,'').slice(0,90)+'.'+ext(f);
+function clean(){run++;pdf?.destroy();pdf=null;$('share').hidden=true}
+async function openDoc(i){
+ clean();cur=D[i];zoom=1;const me=run;
+ if($('v').hidden){back=document.activeElement;history.pushState({doc:1},'')}
+ $('v').hidden=false;document.body.style.overflow='hidden';$('vt').textContent=cur.t+(cur.u?' · '+cur.u:'');
+ const pf=cur.f.find(f=>ext(f)==='pdf');$('zi').hidden=$('zo').hidden=!pf;
+ $('act').innerHTML=(cur.f.length>1?`<select id="fmt" aria-label="איזה קובץ להוריד או לשלוח">${cur.f.map(f=>`<option value="${f}">קובץ להורדה ולשליחה: ${NAME[ext(f)]}</option>`).join('')}</select>`:'')
+  +(cur.f.length?'<button type="button" id="dl">הורדה</button><button type="button" id="ml">מייל</button><button type="button" id="wa">וואטסאפ</button>':'');ready();if($('fmt'))$('fmt').onchange=ready;
+ $('x').focus();
+ if(pf)return showPdf(pf,me);
+ note('טוען…');
+ try{const t=await (await get(cur.p)).text();if(me!==run)return;const f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts');f.srcdoc=t;f.title=cur.t;$('pg').replaceChildren(f)}catch(e){if(me===run)note('החידון לא נפתח.'+why(e),()=>openDoc(cur.i))}
+}
+// a phone lets a page share only straight from the tap, so the file is made ready beforehand
+let held=null;function ready(){held=null;if(!cur.f.length)return;const f=file(),me=run;$('act').querySelectorAll('button').forEach(b=>b.disabled=true);
+ get(f).then(b=>{if(me===run&&file()===f)held=new File([b],fname(f),{type:MIME[ext(f)]})}).catch(()=>{}).then(()=>{if(me===run&&file()===f)$('act').querySelectorAll('button').forEach(b=>b.disabled=false)})}
+async function showPdf(f,me){
+ note('טוען את המסמך…');
+ try{
+  const [L,bl]=await Promise.all([late(reader(),60000,'viewer-slow'),get(f)]);if(me!==run)return;
+  const data=await new Response(bl).arrayBuffer();if(me!==run)return;
+  const doc=await late(L.getDocument({data,standardFontDataUrl:new URL('lib/fonts/',document.baseURI).href,isEvalSupported:false}).promise,60000,'open-slow');
+  if(me!==run)return void doc.destroy();pdf=doc;
+  const v=(await doc.getPage(1)).getViewport({scale:1});if(me!==run)return;
+  $('pg').replaceChildren(...Array.from({length:doc.numPages},(_,n)=>{const p=document.createElement('div');p.className='p';p.dataset.n=n+1;p.dataset.r=v.height/v.width;return p}));
+  size();
+  $('pg').scrollTop=0;look();
+ }catch(e){if(me===run)note('המסמך לא נפתח.'+why(e),()=>openDoc(cur.i))}
+}
+const fit=p=>{const w=Math.min($('pg').clientWidth-20,820)*zoom;p.style.width=w+'px';p.style.height=w*p.dataset.r+'px'};
+const size=()=>$('pg').querySelectorAll('.p').forEach(fit);
+// draw the pages near the screen, drop the far ones
+let lt=0;function look(){if(!pdf)return;const g=$('pg'),a=g.scrollTop-900,z=g.scrollTop+g.clientHeight+900;for(const p of g.querySelectorAll('.p')){const y=p.offsetTop-g.offsetTop;if(y+p.offsetHeight>a&&y<z){if(p.dataset.z!==String(zoom)){p.dataset.z=zoom;paint(p,run)}}else if(p.dataset.z){delete p.dataset.z;p.replaceChildren()}}}
+$('pg').addEventListener('scroll',()=>{if(!lt)lt=setTimeout(()=>{lt=0;look()},80)},{passive:true});
+async function paint(p,me){
+ const z=p.dataset.z;try{const g=await pdf.getPage(+p.dataset.n);if(me!==run)return;const b=g.getViewport({scale:1});p.dataset.r=b.height/b.width;fit(p);
+ const w=Math.min(p.clientWidth*Math.min(devicePixelRatio||1,2),2400),vp=g.getViewport({scale:w/b.width}),c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;
+ await g.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;if(me===run&&z===p.dataset.z)p.replaceChildren(c)}catch(e){if(me===run&&z===p.dataset.z)p.textContent='העמוד לא נטען'+why(e)}
+}
+const setZoom=z=>{const g=$('pg'),r=g.scrollTop/g.scrollHeight;zoom=Math.max(1,Math.min(3,z));size();g.scrollTop=r*g.scrollHeight;look()};
+$('zi').onclick=()=>setZoom(zoom+.5);$('zo').onclick=()=>setZoom(zoom-.5);
+let vw=innerWidth;addEventListener('resize',()=>{if(!$('v').hidden&&pdf&&innerWidth!==vw){vw=innerWidth;$('pg').querySelectorAll('.p').forEach(p=>delete p.dataset.z);setZoom(zoom)}});
+const hide=()=>{if($('v').hidden)return;clean();$('v').hidden=true;$('pg').replaceChildren();document.body.style.overflow='';back&&back.focus({preventScroll:true})};
+$('out').onclick=e=>{const b=e.target.closest('button');if(b)openDoc(+b.dataset.i)};
+$('x').onclick=()=>history.state&&history.state.doc?history.back():hide();
+addEventListener('popstate',hide);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('v').hidden)$('x').click()});
+
+const ready2=()=>{if(held)return true;ready();say('הקובץ עוד לא נטען. בדקו את החיבור לאינטרנט ונסו שוב בעוד רגע.');return false};
+function save(){if(!ready2())return false;const a=document.createElement('a'),u=URL.createObjectURL(held);a.href=u;a.download=held.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('הקובץ יורד: '+held.name);return true}
+const steps=wa=>{const t=encodeURIComponent(cur.t+(cur.u?' – '+cur.u:''));$('s2').href=wa?'https://wa.me/?text='+t:'mailto:?subject='+t;$('s2').textContent=wa?'2. פתיחת וואטסאפ':'2. פתיחת המייל';
+ $('sm').textContent='הדפדפן הזה לא משתף את הקובץ ישירות. הורידו אותו, ואז צרפו אותו '+(wa?'בוואטסאפ.':'במייל.');$('share').hidden=false};
+async function send(wa){
+ if(!ready2())return;$('share').hidden=true;const o={files:[held]};let can=false;try{can=!!(navigator.share&&navigator.canShare&&navigator.canShare(o))}catch(e){}
+ if(!can)return steps(wa);
+ try{await navigator.share(o)}catch(e){if(e?.name!=='AbortError')steps(wa)}
+}
+$('s1').onclick=save;$('sx').onclick=()=>$('share').hidden=true;
+$('act').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.id==='dl'?save():send(b.id==='wa')};
+if(history.state&&history.state.doc)history.replaceState(null,'');
+db(s=>s.get('main')).then(k=>k&&enter(k)).catch(()=>{});
+}
+</script></body></html>
