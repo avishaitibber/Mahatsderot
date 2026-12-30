@@ -60,12 +60,15 @@ button:disabled{opacity:.55;cursor:wait}
 #gate form{width:100%;max-width:340px;display:grid;gap:12px}#gate h1{margin:0}#gate label{display:grid;gap:6px}#gate input[type=text]{min-height:52px;border:0;border-radius:8px;padding:0 14px;font:inherit;font-size:19px;background:#fff;color:#1c1b22;text-align:left}
 #gate .k{display:flex;align-items:center;gap:10px;min-height:44px}#gate .k input{width:22px;height:22px}#gate button{min-height:52px;border:0;border-radius:8px;background:#1c1b22;color:#fff;font:inherit;font-weight:700}#gate p{margin:0;min-height:1.5em}
 #inst{display:block;width:100%;min-height:52px;margin:28px 0 0;border:0;border-radius:8px;background:var(--c);color:#fff;font:inherit;font-weight:700}#inst[hidden]{display:none}
+#man{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}#man button{flex:1 1 45%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font:inherit}
+.ed{display:flex;align-items:center;gap:10px}.ed .row{flex:1;min-width:0}.rm{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--c);border-radius:8px;background:none;color:var(--ink);font:inherit}
+#msg button{min-height:40px;margin-inline-start:8px;padding:0 14px;border:1px solid currentColor;border-radius:8px;background:none;color:inherit;font:inherit;font-weight:700}
 #lock{display:block;margin:32px auto;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--mut);font:inherit}
 [hidden]{display:none!important}
 </style></head><body>
 <div id="gate"><form id="gf" novalidate><h1>הספרייה שלי</h1><label>סיסמה<input id="pw" type="text" dir="ltr" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label><label class="k"><input id="keep" type="checkbox" checked>לזכור במכשיר הזה</label><button id="go">כניסה</button><p id="ge" role="alert"></p></form></div>
 <div id="app" hidden><header><div class="in"><h1>הספרייה שלי</h1><input id="q" type="search" placeholder="חיפוש בכל הספרייה" aria-label="חיפוש בכל הספרייה"><div id="cls" role="group" aria-label="כיתה"></div></div></header>
-<main class="in"><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><button id="inst" type="button" hidden>התקנה כאפליקציה בטלפון</button><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
+<main class="in"><div id="sub" role="group" aria-label="מקצוע"></div><div id="kind" role="group" aria-label="סוג חומר"></div><p id="n" aria-live="polite"></p><ul id="out"></ul><div id="man"><button id="del" type="button">מחיקת פריטים מהרשימה</button><button id="res" type="button" hidden></button></div><button id="inst" type="button" hidden>התקנה כאפליקציה בטלפון</button><button id="lock" type="button">יציאה מהמכשיר הזה</button></main></div>
 <section id="v" role="dialog" aria-modal="true" aria-labelledby="vt" hidden>
 <div class="bar"><button id="x" type="button">חזרה</button><h2 id="vt"></h2><button id="zo" type="button" aria-label="הקטנה">−</button><button id="zi" type="button" aria-label="הגדלה">+</button></div>
 <div id="pg" tabindex="0" aria-label="תצוגת המסמך"></div>
@@ -77,7 +80,7 @@ button:disabled{opacity:.55;cursor:wait}
 const C={'9':["כיתה ט'",'#b3402e'],'10':["כיתה י'",'#2f6f4f'],org:['לוחות וציונים','#6a4aa0'],me:['אישי','#8a5000']};
 const S={tanach:'תנ"ך',toshba:'תושב"ע',eng:'אנגלית'};
 const T={book:'חוברות ודפי עבודה',review:'דפי חזרה',test:'מבחנים וחידונים',lesson:'שיעורים ומצגות',game:'משחקים',key:'למורה'};
-let D=[];const load=rows=>rows.map(([c,s,k,t,u,f],i)=>{const a=f.split(' ');return{i,c:c.split(' '),s,k,t,u,f:a.filter(x=>/^[a-z0-9-]+\.(pdf|docx|xlsx)$/.test(x)),l:(a.find(x=>x.startsWith('link:'))||'').slice(5),p:a.find(x=>x.endsWith('.html'))||''}});
+let D=[];const load=rows=>rows.map(([c,s,k,t,u,f],i)=>{const a=f.split(' ');return{i,id:f,c:c.split(' '),s:s.split(' '),k,t,u,f:a.filter(x=>/^[a-z0-9-]+\.(pdf|docx|xlsx)$/.test(x)),l:(a.find(x=>x.startsWith('link:'))||'').slice(5),p:a.find(x=>x.endsWith('.html'))||''}});
 
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`),norm=x=>x.toLowerCase().replace(/["'״׳]/g,'');
 const NAME={pdf:'PDF',docx:'Word',xlsx:'Excel ל-Kahoot'},MIME={html:'text/html',pdf:'application/pdf',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'};
@@ -85,26 +88,33 @@ const ext=f=>f.split('.').pop();
 const st={c:'9',s:'tanach',k:'book'};
 try{const o=JSON.parse(localStorage.getItem('lib2')||'{}');if(C[o.c])st.c=o.c;if(S[o.s])st.s=o.s;if(T[o.k])st.k=o.k}catch(e){}
 const btns=(el,o,cur)=>{$(el).innerHTML=Object.entries(o).map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`).join('')};
+// removed items are remembered on this device only; the locked files themselves stay
+let mode='';const gone=new Set;try{for(const x of JSON.parse(localStorage.getItem('libgone')||'[]'))gone.add(x)}catch(e){}
+const mark=(id,on)=>{on?gone.add(id):gone.delete(id);try{localStorage.setItem('libgone',JSON.stringify([...gone]))}catch(e){}if(!gone.size&&mode==='res')mode='';draw()};
 function draw(){
+ const V=D.filter(d=>gone.has(d.id)===(mode==='res'));$('del').textContent=mode==='del'?'סיום מחיקה':'מחיקת פריטים מהרשימה';$('del').hidden=mode==='res';$('res').hidden=!gone.size;$('res').textContent=mode==='res'?'חזרה לספרייה':`פריטים שנמחקו (${gone.size})`;
  const w=norm($('q').value).split(/\s+/).filter(Boolean),cl=st.c==='9'||st.c==='10';
  document.documentElement.style.setProperty('--c',C[st.c][1]);
  btns('cls',Object.fromEntries(Object.entries(C).map(([k,v])=>[k,v[0]])),w.length?'':st.c);
- $('sub').hidden=$('kind').hidden=!cl||w.length>0;
+ $('sub').hidden=$('kind').hidden=!cl||w.length>0||mode==='res';
  let r;
- if(w.length)r=D.filter(d=>w.every(x=>norm([d.t,d.u,S[d.s]||'',T[d.k]||'',...d.c.map(c=>C[c][0])].join(' ')).includes(x)));
- else if(!cl)r=D.filter(d=>d.c.includes(st.c));
+ if(mode==='res')r=V;
+ else if(w.length)r=V.filter(d=>w.every(x=>norm([d.t,d.u,d.s.map(x=>S[x]||'').join(' '),T[d.k]||'',...d.c.map(c=>C[c][0])].join(' ')).includes(x)));
+ else if(!cl)r=V.filter(d=>d.c.includes(st.c));
  else{
-  btns('sub',S,st.s);const q=D.filter(d=>d.c.includes(st.c)&&d.s===st.s),ks=Object.keys(T).filter(k=>q.some(d=>d.k===k));
+  btns('sub',S,st.s);const q=V.filter(d=>d.c.includes(st.c)&&d.s.includes(st.s)),ks=Object.keys(T).filter(k=>q.some(d=>d.k===k));
   const k=ks.includes(st.k)?st.k:ks[0];btns('kind',Object.fromEntries(ks.map(x=>[x,T[x]])),k);r=q.filter(d=>d.k===k);
  }
- $('n').textContent=r.length?w.length?`${r.length} תוצאות`:'':'לא נמצא. נסו מילה אחרת.';$('n').hidden=!w.length;
- $('out').innerHTML=r.map(d=>{const u=[w.length&&d.s?`${d.c.map(c=>C[c][0]).join(' וגם ')} · ${S[d.s]} · ${T[d.k]}`:'',d.u].filter(Boolean).join(' · '),
+ $('n').textContent=mode==='res'?'הפריטים שמחקתם מהרשימה:':r.length?w.length?`${r.length} תוצאות`:'':w.length?'לא נמצא. נסו מילה אחרת.':'אין כאן פריטים.';$('n').hidden=!w.length&&r.length>0&&mode!=='res';
+ $('out').innerHTML=r.map(d=>{const u=[(w.length||mode==='res')&&d.k?`${d.c.map(c=>C[c][0]).join(' וגם ')} · ${d.s.map(x=>S[x]).join(' וגם ')} · ${T[d.k]}`:'',d.u].filter(Boolean).join(' · '),
   h=`<span><b>${esc(d.t)}</b>${u?`<small>${esc(u)}</small>`:''}</span><i>${d.f.map(f=>NAME[ext(f)].split(' ')[0]).join(' · ')}</i>`;
-  return'<li>'+(d.l?`<a class="row" href="${esc(d.l)}" target="_blank" rel="noopener">${h}</a>`:`<button type="button" class="row" data-i="${d.i}">${h}</button>`)+'</li>'}).join('');
+  return`<li${mode?' class="ed"':''}>`+(d.l?`<a class="row" href="${esc(d.l)}" target="_blank" rel="noopener">${h}</a>`:`<button type="button" class="row" data-i="${d.i}">${h}</button>`)+(mode?`<button type="button" class="rm" data-x="${d.i}" aria-label="${mode==='del'?'מחיקה':'שחזור'}: ${esc(d.t)}">${mode==='del'?'מחיקה':'שחזור'}</button>`:'')+'</li>'}).join('');
  try{localStorage.setItem('lib2',JSON.stringify(st))}catch(e){}
 }
-for(const [el,k] of [['cls','c'],['sub','s'],['kind','k']])$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.k;$('q').value='';draw();$(el).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
-$('q').oninput=draw;
+for(const [el,k] of [['cls','c'],['sub','s'],['kind','k']])$(el).onclick=e=>{const b=e.target.closest('button');if(!b)return;if(mode==='res')mode='';st[k]=b.dataset.k;$('q').value='';draw();$(el).querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
+$('q').oninput=()=>{if(mode==='res')mode='';draw()};
+$('del').onclick=()=>{mode=mode==='del'?'':'del';draw();if(mode)$('out').scrollIntoView({block:'start'})};
+$('res').onclick=()=>{mode=mode==='res'?'':'res';$('q').value='';draw();scrollTo(0,0)};
 
 let tm=0;const say=(t,href,label)=>{const m=$('msg');m.textContent=t+' ';if(href){const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';a.textContent=label;m.append(a)}m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,href?15000:6000)};
 /* install as an app, and keep opened files for use without a connection */
@@ -190,7 +200,8 @@ const setZoom=z=>{const g=$('pg'),r=g.scrollTop/g.scrollHeight;zoom=Math.max(1,M
 $('zi').onclick=()=>setZoom(zoom+.5);$('zo').onclick=()=>setZoom(zoom-.5);
 let vw=innerWidth;addEventListener('resize',()=>{if(!$('v').hidden&&pdf&&innerWidth!==vw){vw=innerWidth;$('pg').querySelectorAll('.p').forEach(p=>delete p.dataset.z);setZoom(zoom)}});
 const hide=()=>{if($('v').hidden)return;clean();$('v').hidden=true;$('pg').replaceChildren();document.body.style.overflow='';back&&back.focus({preventScroll:true})};
-$('out').onclick=e=>{const b=e.target.closest('button');if(b)openDoc(+b.dataset.i)};
+$('out').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!b.dataset.x)return openDoc(+b.dataset.i);
+ const d=D[+b.dataset.x],off=mode==='del';mark(d.id,off);say(off?`"${d.t}" נמחק מהרשימה.`:`"${d.t}" חזר לספרייה.`);if(off){const u=document.createElement('button');u.type='button';u.textContent='ביטול';u.onclick=()=>{mark(d.id,false);$('msg').hidden=true};$('msg').append(u)}};
 $('x').onclick=()=>history.state&&history.state.doc?history.back():hide();
 addEventListener('popstate',hide);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('v').hidden)$('x').click()});
